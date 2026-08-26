@@ -10,6 +10,9 @@ python pytweaker.py --apply gaming
 python pytweaker.py --restore  # her şeyi geri al
 ```
 
+> En kolayı: **`kur.cmd`** dosyasını çift tıklayın — Python yoksa önce yükler
+> (winget → yoksa python.org), sonra script'i otomatik yönetici olarak başlatır.
+
 > ⚠️ **Yönetici hakları gerekir.** Araç her işlemi `backups/` altına yazar ve
 > `--restore` ile tek komutta geri alınabilir. Ek olarak Windows Sistem Geri
 > Yükleme Noktası oluşturmayı dener.
@@ -61,6 +64,27 @@ python pytweaker.py --selftest         # geliştirici: dry-run turu
 
 - Windows 10 (1903+) / Windows 11, Python 3.8+ (yalnızca standart kütüphane)
 - Yönetici olarak çalıştırılmış terminal
+
+### Kurulum (CMD)
+
+pip paketi **gerekmez** — yalnızca Python yüklenmeli:
+
+```cmd
+:: Python yoksa (Windows 10 1709+ / 11 - winget):
+winget install -e --id Python.Python.3.12 --silent --accept-package-agreements --accept-source-agreements
+
+:: winget yoksa (python.org, sessiz kurulum + PATH):
+curl -L -o %TEMP%\py-setup.exe https://www.python.org/ftp/python/3.12.10/python-3.12.10-amd64.exe
+%TEMP%\py-setup.exe /quiet InstallAllUsers=1 PrependPath=1
+
+:: Kontrol:
+python --version
+
+:: Tweaker'ı yönetici (UAC) ile başlat:
+powershell -Command "Start-Process python -ArgumentList 'C:\YOLO\pytweaker.py' -Verb RunAs"
+```
+
+Ya da hiç uğraşmadan `kur.cmd`'yi çift tıklayın (hepsini otomatik yapar).
 
 ---
 *Sorumluluk reddi: Bu araç sistem ayarlarını değiştirir. Kullanım tamamen sizin
